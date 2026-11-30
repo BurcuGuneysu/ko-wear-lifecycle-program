@@ -1,0 +1,29 @@
+{% comment %}
+  Welcome series, email 4: your discount is ending.
+  Last email in the series, sent to subscribers who still haven't ordered.
+  Goal: a gentle sense of urgency to use the welcome offer.
+  Subscribers exit the series as soon as they place an order.
+  Recreated example. Discount code and links are placeholders.
+  Built from the universal content blocks (see /content-blocks).
+{% endcomment %}
+
+<!-- Subject: Your 10% off ends soon, {{ first_name|default:"friend" }} -->
+<!-- Preheader: Last chance to use your welcome discount. -->
+
+<!-- Block: header -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <tr>
+    <td style="padding:32px 24px 16px;text-align:center;">
+      <h1 style="font-size:26px;margin:0 0 12px;">Your welcome gift is about to expire</h1>
+      <p style="font-size:16px;line-height:1.5;margin:0;">
+        Just a reminder: your 10% off is still waiting, but not for long.
+      </p>
+    </td>
+  </tr>
+</table>
+
+<!-- Block: coupon-box (WELCOME10) -->
+<!-- Block: cta-button ("Use my 10% off", utm_campaign=welcome_flow, utm_content=email4_cta) -->
+<!-- Block: benefits-bar -->
+<!-- Block: footer -->
