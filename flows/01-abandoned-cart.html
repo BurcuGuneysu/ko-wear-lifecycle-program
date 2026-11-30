@@ -1,0 +1,81 @@
+{% comment %}
+  Abandoned cart flow: 3 emails, triggered when a shopper starts checkout and leaves.
+  Email 1 (a few hours later): a reminder with the product photo.
+  Email 2 (next day): answers the likely question (sizing, shipping, reviews).
+  Email 3 (2-3 days later): a small offer to help them decide.
+  Customers exit the flow as soon as they place an order.
+  Recreated example. Discount code and links are placeholders.
+{% endcomment %}
+
+<!-- ===================== EMAIL 1: a few hours later ===================== -->
+<!-- Subject: You left something behind -->
+<!-- Preheader: Your cart is saved and ready when you are. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <tr>
+    <td style="padding:32px 24px;">
+      <h1 style="font-size:26px;margin:0 0 16px;">Still thinking it over, {{ first_name|default:"friend" }}?</h1>
+      <p style="font-size:16px;line-height:1.5;margin:0 0 16px;">We saved your cart for you.</p>
+
+      {% for item in event.extra.line_items %}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;">
+        <tr>
+          <td width="120"><img src="{{ item.product.images.0.src }}" alt="{{ item.product.title }}" width="110" style="display:block;border-radius:4px;"></td>
+          <td style="font-size:16px;padding-left:12px;">
+            <strong>{{ item.product.title }}</strong><br>
+            Size: {{ item.variant_title }}<br>
+            {{ item.line_price|floatformat:2 }}
+          </td>
+        </tr>
+      </table>
+      {% endfor %}
+
+      <a href="{{ event.extra.checkout_url }}&utm_source=klaviyo&utm_medium=email&utm_campaign=abandoned_cart&utm_content=email1_cta"
+         style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:4px;">
+        Return to my cart
+      </a>
+    </td>
+  </tr>
+</table>
+
+<!-- ===================== EMAIL 2: next day ===================== -->
+<!-- Subject: Not sure about the fit? -->
+<!-- Preheader: Free exchanges, fast shipping, and real reviews. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <tr>
+    <td style="padding:32px 24px;">
+      <h1 style="font-size:26px;margin:0 0 16px;">Here's what other customers say</h1>
+      <p style="font-size:16px;line-height:1.5;margin:0 0 16px;">
+        Most questions we get are about fit and shipping, so here are the answers:
+      </p>
+      <ul style="font-size:16px;line-height:1.6;margin:0 0 16px;padding-left:20px;">
+        <li><strong>Fit:</strong> check our <a href="https://example.com/fit-guide?utm_source=klaviyo&utm_medium=email&utm_campaign=abandoned_cart&utm_content=email2_fitguide">fit guide</a></li>
+        <li><strong>Exchanges:</strong> free, so size is never a risk</li>
+        <li><strong>Shipping:</strong> fast, and we ship within one day</li>
+      </ul>
+      <a href="{{ event.extra.checkout_url }}&utm_source=klaviyo&utm_medium=email&utm_campaign=abandoned_cart&utm_content=email2_cta"
+         style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:4px;">
+        Complete my order
+      </a>
+    </td>
+  </tr>
+</table>
+
+<!-- ===================== EMAIL 3: 2-3 days later ===================== -->
+<!-- Subject: A little something to help you decide -->
+<!-- Preheader: Your cart is waiting, now with 10% off. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <tr>
+    <td style="padding:32px 24px;">
+      <h1 style="font-size:26px;margin:0 0 16px;">Your cart is still here</h1>
+      <p style="font-size:16px;line-height:1.5;margin:0 0 16px;">Take <strong>10% off</strong> when you finish your order.</p>
+      <p style="font-size:22px;font-weight:bold;letter-spacing:2px;text-align:center;border:2px dashed #111827;padding:12px;margin:0 0 24px;">CART10</p>
+      <a href="{{ event.extra.checkout_url }}&utm_source=klaviyo&utm_medium=email&utm_campaign=abandoned_cart&utm_content=email3_cta"
+         style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:4px;">
+        Use my 10% off
+      </a>
+    </td>
+  </tr>
+</table>
