@@ -1,0 +1,38 @@
+{% comment %}
+  Birthday flow: triggered by each customer's own birthday
+  (a date property on their profile).
+  Recreated example. Discount code and links are placeholders.
+  Loyalty members also see their points balance.
+{% endcomment %}
+
+<!-- Subject: Happy birthday, {{ first_name|default:"friend" }} 🎉 A gift from us -->
+<!-- Preheader: Your birthday discount is inside. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#111827;">
+  <tr>
+    <td style="padding:32px 24px;text-align:center;">
+      <h1 style="font-size:26px;margin:0 0 16px;">Happy birthday, {{ first_name|default:"friend" }}!</h1>
+
+      <p style="font-size:16px;line-height:1.5;margin:0 0 24px;">
+        To celebrate, here's a birthday discount on anything you love.
+        It's valid for the next 14 days.
+      </p>
+
+      <p style="font-size:22px;font-weight:bold;letter-spacing:2px;border:2px dashed #111827;padding:12px;margin:0 0 24px;">
+        BDAYCODE
+      </p>
+
+      {% if person|lookup:"Loyalty Points" %}
+        <p style="font-size:15px;line-height:1.5;margin:0 0 24px;color:#374151;">
+          Plus, you have <strong>{{ person|lookup:"Loyalty Points" }} points</strong>
+          waiting. Use them together with your birthday gift.
+        </p>
+      {% endif %}
+
+      <a href="https://example.com/shop?utm_source=klaviyo&utm_medium=email&utm_campaign=birthday_flow&utm_content=cta"
+         style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:4px;">
+        Treat yourself
+      </a>
+    </td>
+  </tr>
+</table>
