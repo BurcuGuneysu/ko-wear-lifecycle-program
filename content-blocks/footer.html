@@ -1,0 +1,22 @@
+<!-- Universal block: Footer
+     Used in every email. Social links, company address, and unsubscribe.
+     Keeping this in one block means the legal text and unsubscribe link
+     are always correct. Uses Klaviyo's built-in organization and
+     unsubscribe tags. Social links are placeholders. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:24px;text-align:center;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280;">
+      <p style="margin:0 0 12px;">
+        <a href="https://instagram.com/" style="color:#111827;text-decoration:none;margin:0 8px;">Instagram</a>
+        <a href="https://tiktok.com/" style="color:#111827;text-decoration:none;margin:0 8px;">TikTok</a>
+        <a href="https://facebook.com/" style="color:#111827;text-decoration:none;margin:0 8px;">Facebook</a>
+      </p>
+      <p style="margin:0 0 8px;">{{ organization.name }} · {{ organization.full_address }}</p>
+      <p style="margin:0;">
+        You're receiving this email because you signed up at KO WEAR.
+        {% unsubscribe 'Unsubscribe' %}
+      </p>
+    </td>
+  </tr>
+</table>

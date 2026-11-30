@@ -1,0 +1,19 @@
+<!-- Universal block: CTA button
+     The main button in every email. One style, one clear action.
+     Every link carries UTM tags, so each click ties back to orders in GA4:
+       utm_source   = klaviyo
+       utm_medium   = email (or sms)
+       utm_campaign = the flow or campaign name (e.g. welcome_flow)
+       utm_content  = which link was clicked (e.g. email1_cta)
+     Button text and link change per email. -->
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;">
+  <tr>
+    <td style="padding:0 24px 32px;text-align:center;">
+      <a href="https://example.com/shop?utm_source=klaviyo&utm_medium=email&utm_campaign=welcome_flow&utm_content=email1_cta"
+         style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;padding:14px 28px;border-radius:4px;">
+        Shop now
+      </a>
+    </td>
+  </tr>
+</table>
